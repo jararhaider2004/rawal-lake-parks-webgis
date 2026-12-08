@@ -1,4 +1,4 @@
-const map = L.map("map", { zoomControl: true }).setView([33.705, 73.115], 13);
+const map = L.map("map", { zoomControl: false }).setView([33.705, 73.115], 13);
 
 const dark = L.layerGroup([
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
@@ -18,10 +18,17 @@ const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/servi
 });
 
 const colors = {
-    "Park": "#2ee6a6",
-    "Picnic Spot": "#38bdf8",
-    "Recreation": "#fb923c",
-    "Service": "#c084fc"
+    "Park": "#30d158",
+    "Picnic Spot": "#0a84ff",
+    "Recreation": "#ff9f0a",
+    "Service": "#bf5af2"
+};
+
+const icons = {
+    "Park": "&#127795;",
+    "Picnic Spot": "&#129530;",
+    "Recreation": "&#127905;",
+    "Service": "&#128652;"
 };
 
 const layers = {};
@@ -29,8 +36,20 @@ for (const type in colors) {
     layers[type] = L.layerGroup().addTo(map);
 }
 
-L.control.layers({ "Dark Map": dark, "Street Map": streets, "Satellite": satellite }, layers).addTo(map);
-L.control.scale().addTo(map);
+L.control.layers({ "Dark Map": dark, "Street Map": streets, "Satellite": satellite }, layers, { position: "topright" }).addTo(map);
+L.control.zoom({ position: "topright" }).addTo(map);
+
+const home = L.control({ position: "topright" });
+home.onAdd = function () {
+    const btn = L.DomUtil.create("button", "home-btn");
+    btn.innerHTML = "&#8962;";
+    btn.title = "Show all places";
+    btn.onclick = () => showAll();
+    return btn;
+};
+home.addTo(map);
+
+L.control.scale({ position: "bottomright" }).addTo(map);
 
 const legend = L.control({ position: "bottomright" });
 legend.onAdd = function () {
@@ -43,29 +62,25 @@ legend.onAdd = function () {
 };
 legend.addTo(map);
 
-const home = L.control({ position: "topleft" });
-home.onAdd = function () {
-    const btn = L.DomUtil.create("button", "home-btn");
-    btn.innerHTML = "&#8962;";
-    btn.title = "Show all places";
-    btn.onclick = () => {
-        map.fitBounds(allBounds, { padding: [40, 40] });
-    };
-    return btn;
-};
-home.addTo(map);
-
 let allBounds;
 const places = [];
 const counts = {};
 
-function makeIcon(color) {
+function panelSpace() {
+    return window.innerWidth > 800 ? [410, 40] : [30, 30];
+}
+
+function showAll() {
+    map.fitBounds(allBounds, { paddingTopLeft: panelSpace(), paddingBottomRight: [70, 40] });
+}
+
+function makeIcon(type) {
     return L.divIcon({
         className: "",
-        html: `<div class="marker" style="--c:${color}"></div>`,
-        iconSize: [18, 18],
-        iconAnchor: [9, 9],
-        popupAnchor: [0, -10]
+        html: `<div class="marker" style="--c:${colors[type]}">${icons[type]}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -16]
     });
 }
 
@@ -81,7 +96,7 @@ fetch("/api/parks")
             const [lng, lat] = f.geometry.coordinates;
             const color = colors[p.category];
 
-            const marker = L.marker([lat, lng], { icon: makeIcon(color) });
+            const marker = L.marker([lat, lng], { icon: makeIcon(p.category) });
 
             marker.bindPopup(`
                 <span class="tag" style="--c:${color}">${p.category}</span>
@@ -92,7 +107,7 @@ fetch("/api/parks")
                     <tr><td>Lat, Long</td><td>${p.latitude.toFixed(4)}, ${p.longitude.toFixed(4)}</td></tr>
                 </table>
             `);
-            marker.bindTooltip(p.name, { direction: "top", offset: [0, -10] });
+            marker.bindTooltip(p.name, { direction: "top", offset: [0, -16] });
 
             marker.addTo(layers[p.category]);
             places.push({ p: p, color: color, marker: marker });
@@ -100,7 +115,7 @@ fetch("/api/parks")
             counts[p.category] = (counts[p.category] || 0) + 1;
         });
 
-        map.fitBounds(allBounds, { padding: [40, 40] });
+        showAll();
 
         document.getElementById("total").textContent = data.features.length;
         document.getElementById("parks").textContent = counts["Park"] || 0;
@@ -121,21 +136,21 @@ function makeChips() {
         chip.onclick = () => {
             if (map.hasLayer(layers[type])) {
                 map.removeLayer(layers[type]);
-                chip.classList.remove("on");
             } else {
                 map.addLayer(layers[type]);
-                chip.classList.add("on");
             }
-            showList();
+            updateChips();
         };
         box.appendChild(chip);
     }
-    map.on("overlayadd overlayremove", () => {
-        document.querySelectorAll(".chip").forEach((chip, i) => {
-            chip.classList.toggle("on", map.hasLayer(layers[Object.keys(colors)[i]]));
-        });
-        showList();
+    map.on("overlayadd overlayremove", updateChips);
+}
+
+function updateChips() {
+    document.querySelectorAll(".chip").forEach((chip, i) => {
+        chip.classList.toggle("on", map.hasLayer(layers[Object.keys(colors)[i]]));
     });
+    showList();
 }
 
 function showList() {
@@ -147,15 +162,15 @@ function showList() {
         .filter(x => x.p.name.toLowerCase().includes(text))
         .forEach(x => {
             const li = document.createElement("li");
-            li.innerHTML = `<span class="dot" style="--c:${x.color}"></span><div>${x.p.name}<small>${x.p.category} &middot; ${x.p.area}</small></div>`;
+            li.innerHTML = `<span class="icon" style="--c:${x.color}">${icons[x.p.category]}</span><div>${x.p.name}<small>${x.p.category} &middot; ${x.p.area}</small></div>`;
             li.onclick = () => {
-                map.flyTo(x.marker.getLatLng(), 15, { duration: 1 });
-                setTimeout(() => x.marker.openPopup(), 1000);
+                map.flyTo(x.marker.getLatLng(), 15, { duration: 1.2 });
+                setTimeout(() => x.marker.openPopup(), 1250);
             };
             list.appendChild(li);
         });
     if (!list.children.length) {
-        list.innerHTML = `<li style="cursor:default;color:#8b9bab">No place found</li>`;
+        list.innerHTML = `<li style="cursor:default;color:#a1a1a6">No place found</li>`;
     }
 }
 

@@ -5,59 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rawal Lake Parks and Picnic Facilities</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="brand">
-            <div class="logo">&#127795;</div>
-            <div>
-                <h1>Rawal Lake <span>Parks &amp; Picnic</span></h1>
-                <p>Dynamic Web GIS of Islamabad &middot; PostGIS &middot; Node.js &middot; Leaflet</p>
-            </div>
+    <nav>
+        <div class="nav-left">&#127795; <b>Rawal Lake</b> Parks</div>
+        <div class="nav-links">
+            <span>Islamabad</span>
+            <span>Web GIS</span>
+            <span>PostGIS</span>
+            <span>Leaflet</span>
         </div>
+        <div class="nav-right"><span id="total">0</span> places</div>
+    </nav>
+
+    <div id="map"></div>
+
+    <aside class="glass">
+        <p class="eyebrow">Islamabad &middot; Assignment 3</p>
+        <h1>Rawal Lake.<br><span>Parks &amp; Picnic.</span></h1>
+        <p class="lead">Every park, picnic spot and family place around Rawal Lake &mdash; on one live map, straight from a PostGIS database.</p>
+
         <div class="stats">
-            <div class="stat"><b id="total">0</b><small>Places</small></div>
-            <div class="stat"><b id="parks">0</b><small>Parks</small></div>
-            <div class="stat"><b id="picnic">0</b><small>Picnic Spots</small></div>
-            <div class="stat"><b id="fun">0</b><small>Recreation</small></div>
+            <div><b id="parks">0</b><small>Parks</small></div>
+            <div><b id="picnic">0</b><small>Picnic</small></div>
+            <div><b id="fun">0</b><small>Recreation</small></div>
         </div>
-    </header>
 
-    <div class="container">
-        <aside>
-            <section class="card about">
-                <h2>Study Area</h2>
-                <h3>Rawal Lake Surroundings, Islamabad</h3>
-                <p>Rawal Lake is a man-made lake made by the Rawal Dam on the Korang River. It supplies water to
-                   Rawalpindi and Islamabad and is one of the most visited picnic places of the city, with
-                   Lake View Park, gardens, boating and family games around it.</p>
-                <div class="facts">
-                    <div><small>Location</small>33.70&deg; N, 73.12&deg; E</div>
-                    <div><small>Main road</small>Murree Road</div>
-                </div>
-            </section>
+        <div id="chips"></div>
 
-            <section class="card">
-                <h2>Filter by Type</h2>
-                <div id="chips"></div>
-            </section>
+        <div class="search-box">
+            <span>&#9906;</span>
+            <input type="text" id="search" placeholder="Search places">
+        </div>
+        <ul id="list"></ul>
 
-            <section class="card">
-                <h2>Find a Place</h2>
-                <input type="text" id="search" placeholder="Search parks, picnic spots...">
-                <ul id="list"></ul>
-            </section>
+        <div class="about">
+            <h2>About the area</h2>
+            <p>Rawal Lake was made by the Rawal Dam on the Korang River. It supplies water to Rawalpindi and Islamabad and is one of the most visited picnic places of the city.</p>
+        </div>
 
-            <p class="credit">Syed Muhammad Jarar Haider &middot; FA23-BRG-061<br>Web GIS Applications &middot; Assignment 3</p>
-        </aside>
-
-        <main>
-            <div id="map"></div>
-        </main>
-    </div>
+        <p class="credit">Syed Muhammad Jarar Haider &middot; FA23-BRG-061<br>Web GIS Applications</p>
+    </aside>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="app.js"></script>
