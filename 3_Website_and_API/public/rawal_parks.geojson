@@ -1,0 +1,385 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.12981,
+     33.71642
+    ]
+   },
+   "properties": {
+    "id": 1,
+    "name": "Lake View Park",
+    "category": "Park",
+    "area": "Rawal Lake (north bank)",
+    "details": "Biggest park on Rawal Lake with lawns walking tracks and picnic spots",
+    "latitude": 33.71642,
+    "longitude": 73.12981
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.12152,
+     33.69248
+    ]
+   },
+   "properties": {
+    "id": 2,
+    "name": "Lake View Park (Dam Side)",
+    "category": "Park",
+    "area": "Rawal Dam",
+    "details": "Green area near the dam with a view of the lake",
+    "latitude": 33.69248,
+    "longitude": 73.12152
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.11301,
+     33.694
+    ]
+   },
+   "properties": {
+    "id": 3,
+    "name": "Ankara Park",
+    "category": "Park",
+    "area": "Rawal Chowk",
+    "details": "Park near Rawal Chowk on Rawal Dam Road",
+    "latitude": 33.694,
+    "longitude": 73.11301
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.10032,
+     33.7136
+    ]
+   },
+   "properties": {
+    "id": 4,
+    "name": "Sukh Chayn Park",
+    "category": "Park",
+    "area": "Diplomatic Enclave",
+    "details": "Small public park near Serena Hotel",
+    "latitude": 33.7136,
+    "longitude": 73.10032
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.0884,
+     33.70164
+    ]
+   },
+   "properties": {
+    "id": 5,
+    "name": "Rose and Jasmine Garden",
+    "category": "Park",
+    "area": "Shakarparian",
+    "details": "Flower garden with rose and jasmine beds near Shakarparian",
+    "latitude": 33.70164,
+    "longitude": 73.0884
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.08846,
+     33.68997
+    ]
+   },
+   "properties": {
+    "id": 6,
+    "name": "Shakarparian Park",
+    "category": "Park",
+    "area": "Shakarparian",
+    "details": "Hill park with forest trails and view points of Islamabad",
+    "latitude": 33.68997,
+    "longitude": 73.08846
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.12959,
+     33.71037
+    ]
+   },
+   "properties": {
+    "id": 7,
+    "name": "Public Park Lake View Area",
+    "category": "Park",
+    "area": "Lake View Park",
+    "details": "Open green park inside the Lake View Park area",
+    "latitude": 33.71037,
+    "longitude": 73.12959
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.14087,
+     33.6739
+    ]
+   },
+   "properties": {
+    "id": 8,
+    "name": "Public Park Bani Gala Road",
+    "category": "Park",
+    "area": "Bani Gala",
+    "details": "Park on the eastern side of the lake near Bani Gala Road",
+    "latitude": 33.6739,
+    "longitude": 73.14087
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.1229,
+     33.69373
+    ]
+   },
+   "properties": {
+    "id": 9,
+    "name": "Rawal Dam Spillway View Point",
+    "category": "Picnic Spot",
+    "area": "Rawal Dam",
+    "details": "Place to see the dam spillway and the lake",
+    "latitude": 33.69373,
+    "longitude": 73.1229
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.13364,
+     33.69436
+    ]
+   },
+   "properties": {
+    "id": 10,
+    "name": "Rawal Lake Access Point",
+    "category": "Picnic Spot",
+    "area": "Rawal Lake (south)",
+    "details": "Open lake front used by families for picnics",
+    "latitude": 33.69436,
+    "longitude": 73.13364
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.12667,
+     33.71003
+    ]
+   },
+   "properties": {
+    "id": 11,
+    "name": "Islamabad Sailing Club",
+    "category": "Picnic Spot",
+    "area": "Rawal Lake (west bank)",
+    "details": "Boating and sailing on the lake with a small cafe",
+    "latitude": 33.71003,
+    "longitude": 73.12667
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.13437,
+     33.71688
+    ]
+   },
+   "properties": {
+    "id": 12,
+    "name": "Lake View Park Amusement Area",
+    "category": "Recreation",
+    "area": "Lake View Park",
+    "details": "Rides and games for children inside Lake View Park",
+    "latitude": 33.71688,
+    "longitude": 73.13437
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.13235,
+     33.71754
+    ]
+   },
+   "properties": {
+    "id": 13,
+    "name": "Go Karting Lake View",
+    "category": "Recreation",
+    "area": "Lake View Park",
+    "details": "Go karting track inside Lake View Park",
+    "latitude": 33.71754,
+    "longitude": 73.13235
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.13241,
+     33.72008
+    ]
+   },
+   "properties": {
+    "id": 14,
+    "name": "2F2F Formula Karting",
+    "category": "Recreation",
+    "area": "Lake View Park",
+    "details": "Formula karting track near Lake View Park Road",
+    "latitude": 33.72008,
+    "longitude": 73.13241
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.13064,
+     33.71838
+    ]
+   },
+   "properties": {
+    "id": 15,
+    "name": "Paint Ball Arena",
+    "category": "Recreation",
+    "area": "Lake View Park",
+    "details": "Paint ball games area in Lake View Park",
+    "latitude": 33.71838,
+    "longitude": 73.13064
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.12878,
+     33.71946
+    ]
+   },
+   "properties": {
+    "id": 16,
+    "name": "Islamabad Swimming Pool",
+    "category": "Recreation",
+    "area": "Lake View Park",
+    "details": "Public swimming pool near the lake",
+    "latitude": 33.71946,
+    "longitude": 73.12878
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.12518,
+     33.71272
+    ]
+   },
+   "properties": {
+    "id": 17,
+    "name": "Islamabad Polo Ground",
+    "category": "Recreation",
+    "area": "Rawal Lake (west bank)",
+    "details": "Polo ground close to the lake",
+    "latitude": 33.71272,
+    "longitude": 73.12518
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.10598,
+     33.70543
+    ]
+   },
+   "properties": {
+    "id": 18,
+    "name": "Islamabad Club",
+    "category": "Recreation",
+    "area": "Murree Road",
+    "details": "Sports and family club near the lake",
+    "latitude": 33.70543,
+    "longitude": 73.10598
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.10349,
+     33.70196
+    ]
+   },
+   "properties": {
+    "id": 19,
+    "name": "Islamabad Golf Club",
+    "category": "Recreation",
+    "area": "Murree Road",
+    "details": "Golf course near Shakarparian and the lake",
+    "latitude": 33.70196,
+    "longitude": 73.10349
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.13613,
+     33.723
+    ]
+   },
+   "properties": {
+    "id": 20,
+    "name": "Lake View Park Green Line Stop",
+    "category": "Service",
+    "area": "Lake View Park Road",
+    "details": "Metro bus stop for visitors coming to Lake View Park",
+    "latitude": 33.723,
+    "longitude": 73.13613
+   }
+  }
+ ]
+}

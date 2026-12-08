@@ -1,0 +1,106 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #2b2b2b;
+    background: #eef4f7;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #1d4e6b;
+    color: white;
+    padding: 14px 24px;
+    border-bottom: 4px solid #4caf7a;
+}
+
+header h1 { margin: 0; font-size: 24px; }
+header p { margin: 4px 0 0; font-size: 14px; color: #d6e6ef; }
+
+.container {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+aside {
+    width: 320px;
+    padding: 18px;
+    overflow-y: auto;
+    background: white;
+    border-right: 1px solid #ddd;
+}
+
+aside h2 { font-size: 18px; color: #1d4e6b; margin-top: 0; }
+aside h3 { font-size: 15px; color: #1d4e6b; margin-bottom: 6px; }
+aside p { font-size: 14px; line-height: 1.5; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td { padding: 6px 4px; border-bottom: 1px solid #eee; }
+td:first-child { color: #777; }
+
+ul { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+li { padding: 5px 0; }
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    border: 1px solid #333;
+}
+
+.small { font-size: 12px; color: #777; margin-top: 24px; }
+
+#map { flex: 1; }
+
+.legend {
+    background: white;
+    padding: 10px 12px;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    font-size: 13px;
+    line-height: 22px;
+}
+
+.legend h4 { margin: 0 0 4px; font-size: 14px; }
+
+.leaflet-popup-content h3 { margin: 0 0 6px; color: #1d4e6b; font-size: 15px; }
+.leaflet-popup-content table td { padding: 3px 4px; font-size: 13px; }
+
+@media (max-width: 700px) {
+    body { height: auto; }
+    .container { flex-direction: column; }
+    aside { width: 100%; }
+    #map { height: 70vh; }
+}
+
+#search {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.place {
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.place:hover { background: #eef4f7; }
+
+.home-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+    background: white;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 4px;
+    cursor: pointer;
+}

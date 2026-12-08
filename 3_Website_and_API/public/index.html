@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rawal Lake Parks and Picnic Facilities</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Parks and Picnic Facilities of Rawal Lake, Islamabad</h1>
+        <p>Dynamic Web GIS using PostgreSQL / PostGIS, Node.js + Express API and Leaflet</p>
+    </header>
+
+    <div class="container">
+        <aside>
+            <h2>Study Area: Rawal Lake Surroundings</h2>
+            <p>Rawal Lake is a man-made lake in Islamabad made by the Rawal Dam on the Korang River.
+               It gives water to Rawalpindi and Islamabad and is one of the most popular picnic places in the city.</p>
+            <p>Lake View Park, gardens, boating, karting and many other family places are built around the lake.</p>
+
+            <table>
+                <tr><td>City</td><td>Islamabad</td></tr>
+                <tr><td>Location</td><td>33.70° N, 73.12° E</td></tr>
+                <tr><td>Main road</td><td>Murree Road / Lake View Park Road</td></tr>
+                <tr><td>Total points</td><td id="total">0</td></tr>
+            </table>
+
+            <h3>Locations by type</h3>
+            <ul id="counts"></ul>
+
+            <h3>Search a place</h3>
+            <input type="text" id="search" placeholder="Type a name...">
+            <ul id="list"></ul>
+
+            <p class="small">Student: Syed Muhammad Jarar Haider<br>
+               CIIT/FA23-BRG-061/ISB<br>
+               Web GIS Applications - Assignment 3</p>
+        </aside>
+
+        <div id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
