@@ -4,42 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rawal Lake Parks and Picnic Facilities</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Parks and Picnic Facilities of Rawal Lake, Islamabad</h1>
-        <p>Dynamic Web GIS using PostgreSQL / PostGIS, Node.js + Express API and Leaflet</p>
+        <div class="brand">
+            <div class="logo">&#127795;</div>
+            <div>
+                <h1>Rawal Lake <span>Parks &amp; Picnic</span></h1>
+                <p>Dynamic Web GIS of Islamabad &middot; PostGIS &middot; Node.js &middot; Leaflet</p>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stat"><b id="total">0</b><small>Places</small></div>
+            <div class="stat"><b id="parks">0</b><small>Parks</small></div>
+            <div class="stat"><b id="picnic">0</b><small>Picnic Spots</small></div>
+            <div class="stat"><b id="fun">0</b><small>Recreation</small></div>
+        </div>
     </header>
 
     <div class="container">
         <aside>
-            <h2>Study Area: Rawal Lake Surroundings</h2>
-            <p>Rawal Lake is a man-made lake in Islamabad made by the Rawal Dam on the Korang River.
-               It gives water to Rawalpindi and Islamabad and is one of the most popular picnic places in the city.</p>
-            <p>Lake View Park, gardens, boating, karting and many other family places are built around the lake.</p>
+            <section class="card about">
+                <h2>Study Area</h2>
+                <h3>Rawal Lake Surroundings, Islamabad</h3>
+                <p>Rawal Lake is a man-made lake made by the Rawal Dam on the Korang River. It supplies water to
+                   Rawalpindi and Islamabad and is one of the most visited picnic places of the city, with
+                   Lake View Park, gardens, boating and family games around it.</p>
+                <div class="facts">
+                    <div><small>Location</small>33.70&deg; N, 73.12&deg; E</div>
+                    <div><small>Main road</small>Murree Road</div>
+                </div>
+            </section>
 
-            <table>
-                <tr><td>City</td><td>Islamabad</td></tr>
-                <tr><td>Location</td><td>33.70° N, 73.12° E</td></tr>
-                <tr><td>Main road</td><td>Murree Road / Lake View Park Road</td></tr>
-                <tr><td>Total points</td><td id="total">0</td></tr>
-            </table>
+            <section class="card">
+                <h2>Filter by Type</h2>
+                <div id="chips"></div>
+            </section>
 
-            <h3>Locations by type</h3>
-            <ul id="counts"></ul>
+            <section class="card">
+                <h2>Find a Place</h2>
+                <input type="text" id="search" placeholder="Search parks, picnic spots...">
+                <ul id="list"></ul>
+            </section>
 
-            <h3>Search a place</h3>
-            <input type="text" id="search" placeholder="Type a name...">
-            <ul id="list"></ul>
-
-            <p class="small">Student: Syed Muhammad Jarar Haider<br>
-               CIIT/FA23-BRG-061/ISB<br>
-               Web GIS Applications - Assignment 3</p>
+            <p class="credit">Syed Muhammad Jarar Haider &middot; FA23-BRG-061<br>Web GIS Applications &middot; Assignment 3</p>
         </aside>
 
-        <div id="map"></div>
+        <main>
+            <div id="map"></div>
+        </main>
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
